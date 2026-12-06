@@ -2,7 +2,7 @@
 
 データベースの追加・修正は、自分のコンピュータで動く入力ツールで行います。
 ファイルを開いて編集し、**保存** を押すと、内容がチェックされて記録され、GitHub
-(`mu-nd/mund`)に送信されます。公開サイト(`https://ribf.riken.jp/muon/`)には、
+(`mund-wg/mund`)に送信されます。公開サイト(`https://ribf.riken.jp/muon/`)には、
 送信から数分後に反映されます。
 
 ツールの **使い方** ページに要点があります。詳しくはこの手引きを見てください。
@@ -13,7 +13,7 @@
 2. データを取得します。ターミナルで
 
    ```
-   pixi exec --spec git -- git clone https://github.com/mu-nd/mund
+   pixi exec --spec git -- git clone https://github.com/mund-wg/mund
    cd mund
    ```
 
@@ -32,7 +32,7 @@
    その保管場所が使えない場合は、GitHub CLI の設定ファイル(通常は `~/.config/gh/hosts.yml`)に保存します。
    ブラウザでのログインは、このリポジトリ以外にも使える広い権限になります。権限をこのリポジトリだけに
    絞りたいときは、GitHub の Settings → Developer settings → **Fine-grained personal access tokens** で、
-   対象を `mu-nd/mund` だけ、権限を **Contents: Read and write** だけにしたトークンを作り(有効期限を付けます)、
+   対象を `mund-wg/mund` だけ、権限を **Contents: Read and write** だけにしたトークンを作り(有効期限を付けます)、
 
    ```
    pixi run login --with-token

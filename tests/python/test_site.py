@@ -5,7 +5,7 @@ from mundlib import site
 
 
 class PageTests(unittest.TestCase):
-    CONFIG = {"repository": "mu-nd/mund", "branch": "main", "siteUrl": "https://ribf.riken.jp/muon/"}
+    CONFIG = {"repository": "mund-wg/mund", "branch": "main", "siteUrl": "https://ribf.riken.jp/muon/"}
 
     def test_page_html(self):
         template = ('<title>Muon Nuclear Data</title><body data-page=""><a class="brand" href="./">x</a><link href="assets/a.css">'
@@ -26,8 +26,8 @@ class PageTests(unittest.TestCase):
         self.assertEqual(link("README.md"), "../../docs/")
         self.assertEqual(link("api.md", "api"), "../api/")
         self.assertEqual(link("../schema/v1/lt.schema.json"), "../../schema/v1/lt.schema.json")
-        self.assertEqual(link("../schema/v1"), "https://github.com/mu-nd/mund/tree/main/schema/v1")
-        self.assertEqual(link("admin-guide.ja.md"), "https://github.com/mu-nd/mund/blob/main/docs/admin-guide.ja.md")
+        self.assertEqual(link("../schema/v1"), "https://github.com/mund-wg/mund/tree/main/schema/v1")
+        self.assertEqual(link("admin-guide.ja.md"), "https://github.com/mund-wg/mund/blob/main/docs/admin-guide.ja.md")
         self.assertEqual(link("https://ribf.riken.jp/muon/downloads/", "api"), "../downloads/")
         self.assertEqual(link("https://doi.org/10.1/x"), "https://doi.org/10.1/x")
         self.assertEqual(link("#section"), "#section")

@@ -8,7 +8,7 @@ data entry tool that runs on the computer of the person entering data.
 
 ## Documentation
 
-<https://mu-nd.github.io/mund/docs/>
+<https://mund-wg.github.io/mund/docs/>
 
 ## Content
 
@@ -38,7 +38,7 @@ data entry tool that runs on the computer of the person entering data.
 
 Cite the version of the data you used, the project paper and the original
 reference of each value; the texts to copy are on the site
-([How to cite](https://mu-nd.github.io/mund/#cite)). The project paper is also
+([How to cite](https://mund-wg.github.io/mund/#cite)). The project paper is also
 in [CITATION.cff](CITATION.cff), which GitHub shows as "Cite this repository".
 
 ## Licence

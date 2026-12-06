@@ -116,8 +116,10 @@
   `db/?z=<原子番号>`(同じ条件のまま `/explorer/` に転送)と `#about`・`#news`・`#team`。「documentation page」は muND の Docs を指す。
   物理の解説ページは取り込んでいない(8節)。Bootstrap のテンプレートとその作者表記は使っていない。このリポジトリの初期のアドレス
   (Home の `#/explorer`・`#/converter` などや `?z=`)の転送は削除した(2026-11-22。数日しか使われず、ribf のものではないため)。
-- **リポジトリ**は `mu-nd/mund`(2026-11-18。GitHub の `mund` は別のアカウントが使っている)。改名はしない(2026-11-20): 引用文と
-  JSON Schema の `$id` は `ribf.riken.jp/muon/` を使い、GitHub の名前は貢献者向けの案内にしか出ない。
+- **リポジトリ**は `mund-wg/mund`。2026-11-18 に `mu-nd/mund` として作った(GitHub の `mund` は別のアカウントが使っている)。
+  2026-11-20 には改名しないと決めたが、organization の名前が `mu-nd` から `mund-wg` に変わった(2026-12-07 に確認)。
+  GitHub のリポジトリのアドレスは古い名前から転送されるが、GitHub Pages の古いアドレス(`mu-nd.github.io/mund/`)は転送されない。
+  引用文と JSON Schema の `$id` は `ribf.riken.jp/muon/` を使うので変わらない。GitHub の名前は貢献者向けの案内にしか出ない。
 - **構成**: ページはフォルダー(`/`、`/explorer/`、`/downloads/`、`/api/`、`/docs/`、`/tools/converter/`)。メニューは
   Home / Explorer / Downloads / API / Docs(選択中のページを青)。Cite と Tools はメニューに置かず、Converter・入力ツール・コマンドと
   貢献者・管理者向けの手順は Docs にまとめた。ヘッダーとページの題名はビルドのときに書き込む(2026-11-22。JavaScript なしでも表示され、
@@ -249,7 +251,7 @@
     今のツールに従う)。API も固定するか。
 23. **リリースごとの DOI**(Zenodo 連携): 未設定。設定するか。
 24. **サイトのアドレス**: `ribf.riken.jp/muon/` への配置方法(`docs/deployment.ja.md`)と、配置されるまで文書・例・引用文で
-    `ribf.riken.jp/muon/` と `mu-nd.github.io/mund/` のどちらを使うか。
+    `ribf.riken.jp/muon/` と `mund-wg.github.io/mund/` のどちらを使うか。
 25. **紹介・ニュース・メンバーの内容**: 文面は ribf のページ(2026-11-19)のまま。ribf の物理の解説ページ(概要・XR・LT・ES・BR)を
     muND の Docs に取り込むか、その場合に数式をどう表示するか(サイトは外部から何も読み込まない方針で、MathJax を使うならこの方針を変える)。
     紹介の文の「will consist of following four sub-libraries」は冠詞(the)が抜けているが、ribf の文面のまま変えていない。

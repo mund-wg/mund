@@ -33,7 +33,7 @@ class MarkdownTests(unittest.TestCase):
         self.assertEqual([h[1] for h in headings], ["a", "a-1"])
 
     def test_the_documents_render(self):
-        config = {"repository": "mu-nd/mund", "branch": "main", "siteUrl": "https://ribf.riken.jp/muon/"}
+        config = {"repository": "mund-wg/mund", "branch": "main", "siteUrl": "https://ribf.riken.jp/muon/"}
         for page in site.DOCUMENTS:
             body, title = site.render_document(ROOT, page, config)
             self.assertTrue(title, page)

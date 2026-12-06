@@ -37,7 +37,7 @@ push / Pull Request ─▶ check  検証・テスト・ビルド ─┬─▶ de
 ## 2. GitHub Pages
 
 リポジトリの Settings → Pages → Build and deployment → Source を **GitHub Actions** にしておくと(一度だけの設定)、
-main への push のたびに `https://mu-nd.github.io/mund/` が更新されます。
+main への push のたびに `https://mund-wg.github.io/mund/` が更新されます。
 版のタグが `main` より後に GitHub に届いた場合、タグだけの push ではビルドが始まりません。
 リポジトリの **Actions** で **Check and deploy** を開き、**Run workflow** で `main` を選んで実行します。
 タグを含む履歴を使ってサイトが再ビルドされ、公開されます。
@@ -46,7 +46,7 @@ main への push のたびに `https://mu-nd.github.io/mund/` が更新されま
 
 公開先は `https://ribf.riken.jp/muon/` です。サーバ側で次のどちらかを設定します。
 
-- **転送**: `/muon/` へのアクセスを `https://mu-nd.github.io/mund/` に転送(リバースプロキシ)する。
+- **転送**: `/muon/` へのアクセスを `https://mund-wg.github.io/mund/` に転送(リバースプロキシ)する。
   更新は GitHub Pages と同時に反映されます。
 - **配置**: サーバ上でリポジトリを取得して別のフォルダーにビルドし、出力を `/muon/` の公開ディレクトリに写す。
 
