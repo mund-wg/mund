@@ -152,13 +152,12 @@ const SUBLIBRARY_TEXT = {
   },
 };
 
-/** The paragraph that introduces the database. */
+/** The paragraph that introduces the database, as wide as the cards under it. */
 function introduction(config) {
-  return h('div', { class: 'prose' },
-    h('p', null, 'We are developing a new nuclear database for muon-induced nuclear reactions (muon nuclear data, μND). ',
-      'The database will consist of following four sub-libraries. An outline of the muon nuclear data can be found in ',
-      externalLink(config.paper.url, 'our recent publication'),
-      ' and on our ', h('a', { href: pageUrl('docs') }, 'documentation page'), '.'));
+  return h('p', null, 'We are developing a new nuclear database for muon-induced nuclear reactions (muon nuclear data, μND). ',
+    'The database will consist of following four sub-libraries. An outline of the muon nuclear data can be found in ',
+    externalLink(config.paper.url, 'our recent publication'),
+    ' and on our ', h('a', { href: pageUrl('docs') }, 'documentation page'), '.');
 }
 
 /** How many entries a version holds of a sub-library, linked to the explorer. */
