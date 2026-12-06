@@ -1,5 +1,5 @@
 // Home: the periodic table leads to the data (the explorer, explorer/?z=…);
-// below, what muND is, the four sub-libraries, news and team (as on the project
+// below, what μND is, the four sub-libraries, news and team (as on the project
 // site) and how to cite the data.  The sections #about, #news, #team and #cite
 // can be linked to.  News items and team members are listed at the top of this file.
 
@@ -155,7 +155,7 @@ const SUBLIBRARY_TEXT = {
 /** The paragraph that introduces the database. */
 function introduction(config) {
   return h('div', { class: 'prose' },
-    h('p', null, 'We are developing a new nuclear database for muon-induced nuclear reactions (muon nuclear data, muND). ',
+    h('p', null, 'We are developing a new nuclear database for muon-induced nuclear reactions (muon nuclear data, μND). ',
       'The database will consist of following four sub-libraries. An outline of the muon nuclear data can be found in ',
       externalLink(config.paper.url, 'our recent publication'),
       ' and on our ', h('a', { href: pageUrl('docs') }, 'documentation page'), '.'));
@@ -220,7 +220,7 @@ export function renderHome(root, { config, version, versionChoice }) {
   if (version) drawTable(new Set(CODES));
   replace(root,
     // the name is in the header, the version in the head of the periodic table, the introduction under "What is muon nuclear data?"
-    h('h1', { class: 'visually-hidden' }, 'Muon Nuclear Data (muND)'),
+    h('h1', { class: 'visually-hidden' }, 'Muon Nuclear Data (μND)'),
     version ? ptable : null,
     h('section', { class: 'home-section', id: 'about' },
       h('h2', null, 'What is muon nuclear data?'),

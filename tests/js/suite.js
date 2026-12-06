@@ -281,12 +281,22 @@ export function register(h, modules, env) {
       t.equal(cite.dataCitations(data, release, url, datasetId).BibTeX.split('\n')[0], `@misc{${key},`);
     }
     const r = cite.dataCitations(data, release, 'https://ribf.riken.jp/muon/explorer/?v=v1').BibTeX;
-    t.ok(r.startsWith('@misc{muND_v1,\n  author = {{muND Project Team}},'), r);
+    t.ok(r.startsWith('@misc{muND_v1,\n  author = {{muND Working Group}},\n  title = {{muND: Muon Nuclear Data}},'), r);
     t.ok(r.includes('  version = {1.0.0},\n  year = {2026},\n  month = nov,'), 'version, year, month');
     t.ok(!r.includes('note'), 'a release has no note');
     const dev = cite.dataCitations(data, { ...release, label: 'latest', version: '1.0.0+2.gabcdef1', kind: 'development' },
       'https://ribf.riken.jp/muon/explorer/?v=latest').BibTeX;
     t.ok(dev.includes('  note = {Development version of commit abcdef1; not a stable version},'), dev);
+  });
+
+  h.test('cite: the database is μND in APS and muND, in ASCII, in BibTeX', async (t) => {
+    const { project } = await json('vectors', 'cite.json');
+    const { data, manifest } = project.find((c) => c.manifest.kind === 'release');
+    const { APS, BibTeX } = cite.dataCitations(data, manifest, 'https://ribf.riken.jp/muon/explorer/?v=v1');
+    t.ok(APS.startsWith('μND Working Group, μND: Muon Nuclear Data,'), APS);
+    t.ok(/^[\x00-\x7f]*$/.test(BibTeX), BibTeX);
+    t.ok(BibTeX.includes('  author = {{muND Working Group}},'), BibTeX);
+    t.equal(cite.asciiName('μND Working Group'), 'muND Working Group');
   });
 
   h.test('format: values as given and derived values', async (t) => {

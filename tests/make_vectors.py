@@ -688,12 +688,12 @@ def build_project():
              "arxiv": "2605.15539", "primaryClass": "nucl-ex"}
     report = {"title": "A report", "year": 2025, "url": "https://example.org/report",
               "authors": [{"family": "Dupont", "given": "Jean--Pierre"}, {"family": "Sato", "given": "T. Y."}]}
-    data = {"title": "muND: Muon Nuclear Data", "author": "muND Project Team"}
+    data = {"title": "μND: Muon Nuclear Data", "author": "μND Working Group"}
     site_url = "https://ribf.riken.jp/muon/"
     release = {"label": "v1", "version": "1.0.0", "kind": "release", "commit": "abcdef1234", "date": "2026-11-16T10:00:00+09:00"}
     development = dict(release, label="latest", version="1.0.0+2.gabcdef1", kind="development")
     title = ", Muon Nuclear Data Development Project, arXiv:2605.15539 (2026)."
-    database = "muND Project Team, muND: Muon Nuclear Data, "
+    database = "μND Working Group, μND: Muon Nuclear Data, "
     cases = [
         (dict(paper, authors=authors[:2]), development,
          "Y. Watanabe and M. Niikura" + title,

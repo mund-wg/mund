@@ -324,7 +324,7 @@ async function start() {
     if (sync.error) ctx.toast(problemText(sync.error, 'sync'), 'bad');
   } catch (err) {
     replace(root, h('main', { class: 'page' },
-      h('h1', null, T('muND データ入力ツール', 'muND data entry')),
+      h('h1', null, T('μND データ入力ツール', 'μND data entry')),
       h('p', { class: 'notice bad' }, T('開始できませんでした: ', 'Could not start: '), problemText(err)),
       h('p', { class: 'muted' }, T('このツールは、データのフォルダ(mund)でターミナルから pixi run admin を実行して使います。',
         'The tool is started with pixi run admin in a terminal, in the folder of the data (mund).')),

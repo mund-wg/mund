@@ -1,6 +1,6 @@
 # Documentation
 
-muND is a set of JSON files in a git repository, one file per metadata record
+μND is a set of JSON files in a git repository, one file per metadata record
 and its entries, checked automatically on every change.
 
 ## For users

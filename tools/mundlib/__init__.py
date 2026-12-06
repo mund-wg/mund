@@ -1,4 +1,4 @@
-"""muND (Muon Nuclear Data) database tools, used by ``tools/mund.py`` and the automatic checks.
+"""μND (Muon Nuclear Data) database tools, used by ``tools/mund.py`` and the automatic checks.
 
 The browser has the same rules in ``site/assets/js/core``: ids, jsonfmt, schema, cite,
 database and convert have a twin module of the same name there, and the constants below

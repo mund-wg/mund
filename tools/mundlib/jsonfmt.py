@@ -1,4 +1,4 @@
-"""Canonical JSON for the muND data files
+"""Canonical JSON for the μND data files
 (twin of ``site/assets/js/core/jsonfmt.js``; shared cases: ``tests/vectors/jsonfmt.json``).
 
 * Diff friendly: one data entry per line, one metadata field per line.
@@ -164,7 +164,7 @@ def _block(value, level: int) -> str:
 
 
 def dumps(value) -> str:
-    """Serialise in the canonical muND layout (with trailing newline)."""
+    """Serialise in the canonical μND layout (with trailing newline)."""
     return _block(value, 0) + "\n"
 
 

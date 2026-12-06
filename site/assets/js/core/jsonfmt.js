@@ -1,4 +1,4 @@
-// Canonical JSON for the muND data files
+// Canonical JSON for the μND data files
 // (twin of tools/mundlib/jsonfmt.py; shared cases: tests/vectors/jsonfmt.json).
 //
 // * Diff friendly: one data entry per line, one metadata field per line.
@@ -296,7 +296,7 @@ export function compact(value) {
   return compactValue(value, [value], 0);
 }
 
-/** Serialise in the canonical muND layout (with trailing newline). */
+/** Serialise in the canonical μND layout (with trailing newline). */
 export function stringify(value) {
   const holder = [value];
   return block(value, 0, holder, 0) + '\n';

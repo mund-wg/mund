@@ -3,7 +3,7 @@ import re
 import unittest
 
 from helpers import ROOT
-from mundlib.cite import BIB_ID_FORMS
+from mundlib.cite import BIB_ID_FORMS, ascii_name, citations
 
 
 class CitationMetadataTests(unittest.TestCase):
@@ -24,9 +24,20 @@ class CitationMetadataTests(unittest.TestCase):
         self.assertIn('value: "arXiv:%s"' % paper["arxiv"], preferred)
 
     def test_the_database(self):
+        """CITATION.cff holds the ASCII form of the title and the author (it feeds BibTeX exports)."""
         head = self.cff[:self.cff.index("preferred-citation:")]
-        self.assertIn('title: "%s"' % self.config["data"]["title"], head)
-        self.assertIn('- name: "%s"' % self.config["data"]["author"], head)
+        self.assertIn('title: "%s"' % ascii_name(self.config["data"]["title"]), head)
+        self.assertIn('- name: "%s"' % ascii_name(self.config["data"]["author"]), head)
+
+    def test_the_name_is_mund_in_ascii_and_in_aps_text(self):
+        """The text people read names the μND Working Group; CITATION.cff is pure ASCII and names
+        the muND Working Group (the same check for the BibTeX of cite.js: tests/js/suite.js)."""
+        self.assertTrue(self.cff.isascii())
+        self.assertIn('- name: "muND Working Group"', self.cff)
+        release = {"label": "v1", "version": "1.0.0", "kind": "release", "date": "2026-11-16"}
+        database = citations(self.config, release)["database"]
+        self.assertTrue(database.startswith("μND Working Group, μND: Muon Nuclear Data, version 1.0.0"), database)
+        self.assertEqual(ascii_name("μND Working Group"), "muND Working Group")
 
 
 class BibIdPatternTests(unittest.TestCase):

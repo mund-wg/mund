@@ -1,4 +1,4 @@
-# muND — Muon Nuclear Data
+# μND — Muon Nuclear Data
 
 The database and the web site of the Muon Nuclear Data project
 (<https://ribf.riken.jp/muon/>): data on the interaction of negative muons
@@ -46,5 +46,5 @@ in [CITATION.cff](CITATION.cff), which GitHub shows as "Cite this repository".
 The software in this repository is released under the [MIT licence](LICENSE).
 Please contact the project before redistributing the **data**.
 
-The data format builds on the JSON Schema written for muND by S. Kawase
+The data format builds on the JSON Schema written for μND by S. Kawase
 ([shkawase/mund](https://github.com/shkawase/mund)).

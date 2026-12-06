@@ -1,6 +1,6 @@
 # Identifiers (MetaID and DataID)
 
-The identifiers of the muND database are computed from strings: they do not
+The identifiers of the μND database are computed from strings: they do not
 depend on a programming language, on the order in which data were entered, or
 on random numbers. The same defining information always gives the same
 identifier.

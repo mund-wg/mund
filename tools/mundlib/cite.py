@@ -46,6 +46,11 @@ def ascii_label(text: str) -> str:
     return "".join(c for c in folded if c.isascii() and c.isalnum())
 
 
+def ascii_name(text: str) -> str:
+    """The form of a name where only ASCII is safe (BibTeX, CITATION.cff): ``μND`` -> ``muND``."""
+    return str(text).replace("\u03bc", "mu")
+
+
 def _authors(reference) -> list:
     return objects(as_dict(reference).get("author"))
 

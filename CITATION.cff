@@ -6,7 +6,7 @@ message: >-
   original reference, which is stored with every data entry.
 type: dataset
 authors:
-  - name: "muND Project Team"
+  - name: "muND Working Group"
 repository-code: "https://github.com/mund-wg/mund"
 url: "https://ribf.riken.jp/muon/"
 preferred-citation:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""muND command line tool: check and fix the data files, compute identifiers,
+"""μND command line tool: check and fix the data files, compute identifiers,
 build the site, freeze releases and run the data entry tool.
 
 python3 tools/mund.py -h lists the commands.

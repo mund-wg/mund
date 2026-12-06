@@ -29,7 +29,7 @@
 
 ## 2. 設計上の選択と理由
 
-- **項目名と入れ子**は、川瀬さんが muND 用に作成した JSON Schema
+- **項目名と入れ子**は、川瀬さんが μND 用に作成した JSON Schema
   ([shkawase/mund](https://github.com/shkawase/mund))に合わせた。違いは次の2点。
   - 保存の単位: メタデータ1件(論文1本)と、それを参照するデータを1つのファイルにまとめた。
     論文を1本登録すると、ファイルが1つ増え、コミットが1つできる。
@@ -39,7 +39,7 @@
 - **DOI のない文献の bibId**(2026-11-21): [NSR](https://www.nndc.bnl.gov/nsr/)(原子核分野の文献索引)のキー番号
   (`NSR:1987SU06`)、NSR にもない文献は muND 独自の名前(`muND:Suzuki1975thesis`)。打ち合わせの案(DOI の使われていない
   番号帯)は、どの番号帯も将来割り当てられうるうえ、使っていた `10.1000` は DOI Foundation 自身の番号帯だった。NSR のキー番号なら
-  NSR のページにリンクでき(muND の 3 本の論文もすべて NSR にある)、muND の名前の文献は書誌情報の `URL` からリンクする。
+  NSR のページにリンクでき(μND の 3 本の論文もすべて NSR にある)、muND の名前の文献は書誌情報の `URL` からリンクする。
   DOI の文献も `DOI:10.1103/vl7z-rzp8` とし、3 つの形を「前置き:名前」にそろえた(対称性のため)。書誌情報はすべて `id`(= bibId)で引く。
 - **JSON**(YAML ではなく): 元素記号 `No`・`Y`・`N` が YAML では真偽値と解釈されうる。
   Monaco Editor が JSON Schema による入力チェックと補完を備えている。配布形式と同じ形式なので変換が要らない。
@@ -113,13 +113,17 @@
   かかわらず既定にし(2026-11-19)、暗い配色はヘッダーのアイコンで選ぶ(ブラウザに記憶される)。
 - **ribf から引き継いだもの**: 配色(紺の見出し `#2d405f`、青のアクセント `#3b4ef8`、白地と柔らかい影、青いメニューの文字)、
   紹介・ニュース・メンバー(2026-11-19 の内容。ニュースは最初の 7 件を表示し、種類の色も同じ)、フッターの著作権表示、
-  `db/?z=<原子番号>`(同じ条件のまま `/explorer/` に転送)と `#about`・`#news`・`#team`。「documentation page」は muND の Docs を指す。
+  `db/?z=<原子番号>`(同じ条件のまま `/explorer/` に転送)と `#about`・`#news`・`#team`。「documentation page」は μND の Docs を指す。
   物理の解説ページは取り込んでいない(8節)。Bootstrap のテンプレートとその作者表記は使っていない。このリポジトリの初期のアドレス
   (Home の `#/explorer`・`#/converter` などや `?z=`)の転送は削除した(2026-11-22。数日しか使われず、ribf のものではないため)。
 - **リポジトリ**は `mund-wg/mund`。2026-11-18 に `mu-nd/mund` として作った(GitHub の `mund` は別のアカウントが使っている)。
   2026-11-20 には改名しないと決めたが、organization の名前が `mu-nd` から `mund-wg` に変わった(2026-12-07 に確認)。
   GitHub のリポジトリのアドレスは古い名前から転送されるが、GitHub Pages の古いアドレス(`mu-nd.github.io/mund/`)は転送されない。
   引用文と JSON Schema の `$id` は `ribf.riken.jp/muon/` を使うので変わらない。GitHub の名前は貢献者向けの案内にしか出ない。
+- **名前の表記**(2026-12-07、オーナーの決定): プロジェクトの名前はプロジェクト論文の表記にあわせて μND(ギリシャ文字の小文字のミュー、
+  U+03BC)と書く。ASCII でなければ困る所(識別子・ファイル名・BibTeX・CSV・端末への出力)は muND と書く。グループの名前は
+  μND Working Group(ASCII では muND Working Group)で、「muND Project Team」に代わる。`site/config.json` は μND の形だけを持ち、
+  BibTeX は μ を mu に置き換えて書く。`CITATION.cff` は ASCII の形。
 - **構成**: ページはフォルダー(`/`、`/explorer/`、`/downloads/`、`/api/`、`/docs/`、`/tools/converter/`)。メニューは
   Home / Explorer / Downloads / API / Docs(選択中のページを青)。Cite と Tools はメニューに置かず、Converter・入力ツール・コマンドと
   貢献者・管理者向けの手順は Docs にまとめた。ヘッダーとページの題名はビルドのときに書き込む(2026-11-22。JavaScript なしでも表示され、
@@ -216,7 +220,7 @@
 2. **実験条件の Beam / Target / Detector の要約**(4節)の内容と、原典の該当箇所(節・表)を書き添えるか。
 3. **データのライセンスと権利表示**: データのライセンス(CC BY 4.0 など)は未定で、サイトのページには書いていない。ソフトウェアは MIT
    (`LICENSE` は個人名)。フッターの「© Copyright Transmutation data research group, RIKEN Nishina Center All Rights Reserved」は
-   ribf のページのままで、データとソフトウェアのライセンスや、`LICENSE`・`CITATION.cff`(muND Project Team)の名義とどう合わせるか。
+   ribf のページのままで、データとソフトウェアのライセンスや、`LICENSE`・`CITATION.cff`(μND Working Group)の名義とどう合わせるか。
 4. **不確かさの表記の拡張**: 現在は対称な誤差(全体、または統計・系統)だけ。非対称誤差・相対誤差・上限下限・共分散を、いつどの表記で
    加えるか(BR で必要になる見込み。川瀬さんのスキーマの表記がもと)。
 5. **不確かさの成分 `other`** を残すか(CSV には列がなく、`uncertainty` に含まれるだけ)。
@@ -253,7 +257,7 @@
 24. **サイトのアドレス**: `ribf.riken.jp/muon/` への配置方法(`docs/deployment.ja.md`)と、配置されるまで文書・例・引用文で
     `ribf.riken.jp/muon/` と `mund-wg.github.io/mund/` のどちらを使うか。
 25. **紹介・ニュース・メンバーの内容**: 文面は ribf のページ(2026-11-19)のまま。ribf の物理の解説ページ(概要・XR・LT・ES・BR)を
-    muND の Docs に取り込むか、その場合に数式をどう表示するか(サイトは外部から何も読み込まない方針で、MathJax を使うならこの方針を変える)。
+    μND の Docs に取り込むか、その場合に数式をどう表示するか(サイトは外部から何も読み込まない方針で、MathJax を使うならこの方針を変える)。
     紹介の文の「will consist of following four sub-libraries」は冠詞(the)が抜けているが、ribf の文面のまま変えていない。
 26. **サブライブラリの名前**: マニフェストと API(`tools/mundlib/__init__.py` の `SUBLIBRARY_TITLES`)では LT が
     「Lifetimes of muonic atoms / nuclear capture rates」、Home(`site/assets/js/pages/home.js`)では「Lifetimes of muonic atoms (LT)」。
@@ -274,7 +278,7 @@
     (いまは天然の同位体組成のない Cm にも natCm の行がある。混合標的の寿命から換算した値は実効的な値)。
 33. **ケイ素のキュレーション値**: 29Si の捕獲率の不確かさ(0.0056)と天然 Si の捕獲率(0.8792)は、元データの実験値から計算すると
     最後の桁が 1 小さくなる。直すか、計算の条件(入力の桁、重み、丸め)を記録するか。
-34. **CSV の訂正の印**: muND が訂正したエントリー(4節の4件)は、JSON の `corrections` で分かるが、CSV では分からない。
+34. **CSV の訂正の印**: μND が訂正したエントリー(4節の4件)は、JSON の `corrections` で分かるが、CSV では分からない。
     CSV に訂正の有無と照合の状態の列を加えるか。
 35. **入力ツールの新しい行**: 最後の行の元素を写し、質量数 0 で始まる。その元素の天然標的の行がすでにあると、書き換えるまで
     同じ ID になり、検査が重複を報告する。新しい行を何で始めるか。

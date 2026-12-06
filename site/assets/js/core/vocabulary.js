@@ -19,7 +19,7 @@ export const CODES = Object.values(CODE_OF);
 export const TYPE_OF = Object.fromEntries(Object.entries(CODE_OF).map(([type, code]) => [code, type]));
 export const CODE_TITLES = { EXP: 'Experimental', TH: 'Theoretical', CUR: 'Curated', EVAL: 'Evaluated' };
 export const CODE_NOTES = {
-  EXP: 'Values as published, not renormalised. Entries that muND corrected (for example a value listed under the wrong nuclide) are marked.',
+  EXP: 'Values as published, not renormalised. Entries that μND corrected (for example a value listed under the wrong nuclide) are marked.',
   TH: 'Results of theoretical calculations.',
   CUR: 'Experimental values re-analysed on a common footing (for example converted again with the same Huff factors and constants for all); each entry is traced back to its experimental data.',
   EVAL: 'Recommended values obtained by evaluating experimental and theoretical information.',

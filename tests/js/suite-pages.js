@@ -661,13 +661,13 @@ export function register(h, modules, env) {
     t.deepEqual(filters, { element: 'Si', z: 14, massNumber: null, datasetTypes: ['experiment', 'curated'] });
     const url = route.explorerPermalink(version.label, { z: 14, ds: 'EXP,CUR' });
     t.ok(url.endsWith('/explorer/?v=v1&z=14&ds=EXP%2CCUR'), url);
-    const config = { paper: null, data: { title: 'muND: Muon Nuclear Data', author: 'muND Project Team' } };
+    const config = { paper: null, data: { title: 'μND: Muon Nuclear Data', author: 'μND Working Group' } };
     const cited = cite.citationTexts(config, { ...version.manifest, label: version.label }, url);
     const doc = selection.selectionJson({ version, rows: shown, filters, citation: cited, permalink: url, dataLicence: null });
     t.equal(doc.format, 'muND/selection/LT/1');
     t.equal(doc.version, '1.0.0');
     t.equal(doc.commit, version.manifest.commit);
-    t.deepEqual(doc.citation, { paper: null, database: `muND Project Team, muND: Muon Nuclear Data, version 1.0.0 (2026), ${url}.` });
+    t.deepEqual(doc.citation, { paper: null, database: `μND Working Group, μND: Muon Nuclear Data, version 1.0.0 (2026), ${url}.` });
     t.equal(doc.permalink, url);
     t.equal(doc.dataLicence, null);
     t.deepEqual(doc.selection, { ...filters, entries: shown.length });
@@ -769,10 +769,10 @@ export function register(h, modules, env) {
     const shown = model.resolveVersion(VERSIONS, null);
     const link = route.explorerPermalink(shown.label, { z: 14, a: '', id: 'e489422fdeb4', q: null });
     t.ok(link.endsWith('/explorer/?v=v1&z=14&id=e489422fdeb4'), link);
-    const data = { title: 'muND: Muon Nuclear Data', author: 'muND Project Team' };
+    const data = { title: 'μND: Muon Nuclear Data', author: 'μND Working Group' };
     const release = (await published()).manifest;
     t.equal(cite.citationTexts({ data }, { ...release, label: 'v1' }, link).database,
-      `muND Project Team, muND: Muon Nuclear Data, version 1.0.0 (2026), ${link}.`, 'an entry: the address of the entry');
+      `μND Working Group, μND: Muon Nuclear Data, version 1.0.0 (2026), ${link}.`, 'an entry: the address of the entry');
     t.ok(route.explorerPermalink('v1', { a: '0' }).endsWith('/explorer/?v=v1&a=0'), 'mass number 0 is kept');
   });
 

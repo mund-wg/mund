@@ -291,7 +291,7 @@ export function renderExplorer(root, ctx) {
             h('td', { class: 'small' }, entry.key ? [h('span', { class: 'tag' }, entry.key), ' '] : null, entry.comment || '',
               r.originals.some((o) => o.changed)
                 ? [' ', changedTag('An entry this value was derived from has changed since; to be checked again')] : null,
-              (entry.corrections || []).length ? [' ', noteTag('corrected', 'Corrected by muND; see the details')] : null),
+              (entry.corrections || []).length ? [' ', noteTag('corrected', 'Corrected by μND; see the details')] : null),
             h('td', { class: 'nowrap' }, referenceLink(r)));
           })))));
     });

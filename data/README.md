@@ -1,4 +1,4 @@
-# data/ — the muND database
+# data/ — the μND database
 
 Each LT file holds one metadata record and its data entries, one entry per line.
 A publication can supply several files for different dataset types or for

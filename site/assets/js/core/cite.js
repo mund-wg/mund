@@ -50,6 +50,9 @@ export function asciiLabel(text) {
   return latin.normalize('NFKD').replace(/[^A-Za-z0-9]/g, '');
 }
 
+/** The form of a name where only ASCII is safe (BibTeX, CITATION.cff): 'μND' -> 'muND'. */
+export const asciiName = (text) => String(text).replace(/\u03bc/g, 'mu');
+
 const first = (value) => (Array.isArray(value) ? (value.length ? String(value[0]) : '') : String(value || ''));
 const authorsOf = (reference) => (reference && Array.isArray(reference.author)
   ? reference.author.filter((a) => a && typeof a === 'object') : []);
@@ -187,7 +190,8 @@ export function paperCitations(paper) {
 /**
  * A version of the database (config.data: title, author; manifest: version,
  * kind, commit, date, label), with the address that shows it.  The development
- * version is named with its commit and marked as not stable.
+ * version is named with its commit and marked as not stable.  BibTeX writes
+ * the title and the author in their ASCII form (asciiName).
  * Returns { APS, BibTeX }.
  */
 export function dataCitations(data, manifest, url, datasetId) {
@@ -201,8 +205,8 @@ export function dataCitations(data, manifest, url, datasetId) {
   return {
     APS: `${data.author}, ${data.title}, ${version}${year ? ` (${year})` : ''}, ${url}.`,
     BibTeX: bibtexEntry('misc', `muND_${manifest.label}${datasetId ? `_${datasetId}` : ''}`, [
-      ['author', `{{${data.author}}}`],
-      ['title', `{{${data.title}}}`],
+      ['author', `{{${asciiName(data.author)}}}`],
+      ['title', `{{${asciiName(data.title)}}}`],
       ['version', `{${manifest.version}}`],
       ['year', date ? `{${year}}` : null],
       ['month', month],
