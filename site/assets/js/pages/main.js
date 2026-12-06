@@ -1,4 +1,4 @@
-// Entry point of every page.  The header (menu, GitHub link, colour switch) is
+// Entry point of every page.  The header (menu, colour switch, GitHub link) is
 // written when the site is built (tools/mundlib/site.py); here the colour switch
 // is wired, the site name and the menu keep the version the address names, and a
 // page that shows data is loaded and drawn, chosen by the address (route.js).
