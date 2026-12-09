@@ -5,7 +5,7 @@
 
 import { h, replace, card, externalLink, pageHeading } from '../core/dom.js';
 import { siteUrl } from './site.js';
-import { pageUrl } from './route.js';
+import { pageUrl, pageLink } from './route.js';
 import { citeSection } from './citebox.js';
 import { icon } from './icons.js';
 import { CODES, CODE_TITLES } from '../core/vocabulary.js';
@@ -160,6 +160,6 @@ export function renderDownloads(root, ctx) {
         h('a', { href: `${pageUrl('docs/data-format')}#6-published-files` }, 'LT.json'),
         ' · ', h('a', { href: `${pageUrl('docs/data-format')}#csv-columns` }, 'CSV columns'),
         ' · ', h('a', { href: pageUrl('docs/identifiers') }, 'Identifiers'),
-        ' · ', h('a', { href: pageUrl('api') }, 'API'))),
+        ' · ', h('a', { href: pageLink('api') }, 'API'))),
     citeSection(config, version));
 }

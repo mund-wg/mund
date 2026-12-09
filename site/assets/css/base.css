@@ -274,7 +274,7 @@ body.scrolled .site-header { box-shadow: var(--header-shadow); }
 .site-nav a[aria-current="page"] { text-decoration: underline; }
 .site-tools { display: flex; gap: 2px; }
 .site-tools svg { width: 20px; height: 20px; }
-/* a button or link that is an icon only (pages/icons.js): the header, the copy button of the citations, the close button of the entry details */
+/* a button or link that is an icon only (pages/icons.js): the header, the copy buttons of the citations and code blocks, the close button of the entry details */
 .icon-button {
   display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0;
   border: 0; border-radius: var(--radius); background: none; color: inherit; cursor: pointer;

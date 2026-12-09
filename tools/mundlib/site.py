@@ -20,7 +20,10 @@ made from ``site/index.html``: the same header and footer, with the relative
 addresses of scripts, style sheets and links adjusted to the depth of the
 folder, the page marked in the menu and the repository of site/config.json in
 the GitHub link.  The documents of ``docs/`` (Markdown) are rendered into their
-pages here; the scripts fill in the other pages (assets/js/pages/main.js).
+pages here (assets/js/pages/document.js adds the copy buttons of their code
+blocks and marks the section being read in the list "On this page";
+assets/js/pages/api.js writes the chosen version into the addresses of the API
+page); the scripts fill in the other pages (assets/js/pages/main.js).
 """
 from __future__ import annotations
 
@@ -53,6 +56,12 @@ DOCUMENTS = {
     "api": "api.md",
 }
 _PAGE_OF = {"docs/" + name: page for page, name in DOCUMENTS.items()}
+
+# document pages that are tables to look addresses up in (API): render_document
+# writes them without the list "On this page" and without the line naming the
+# source file, so that the article is the title, the tables and the code, as
+# wide as the page
+LOOKUP_DOCUMENTS = {"api"}
 
 _RELATIVE = re.compile(r"""\b(href|src)="(?![a-z][a-z0-9+.-]*:|//|#|/)([^"]*)\"""")
 _MAIN = re.compile(r"(<main\b[^>]*>)(.*?)(</main>)", re.S)
@@ -130,22 +139,31 @@ def document_link(href: str, page: str, config: dict) -> str:
 
 
 def render_document(root: Path, page: str, config: dict) -> Tuple[str, str]:
-    """(HTML, title) of the document shown on ``page``."""
+    """(HTML, title) of the document shown on ``page``.
+
+    The article holds the title (the ``#`` heading), the list "On this page" of
+    the ``##`` sections when there are two or more, and the text with a line
+    naming the source file.  The list is written once; pages.css places it in a
+    column at the right of the text on wide windows and between the title and
+    the text on narrow ones.  A page of LOOKUP_DOCUMENTS gets neither the list
+    nor the line: its text spans the page."""
     text = (Path(root) / "docs" / DOCUMENTS[page]).read_text(encoding="utf-8")
     body, title, headings = markdown.to_html(text, lambda href: document_link(href, page, config))
     sections = [(ident, text) for level, ident, text in headings if level == 2]
+    head, end, rest = body.partition("</h1>")
+    if not end:
+        head, rest = "", body
     toc = ""
-    if len(sections) > 3:      # a contents box only for longer documents
-        toc = '<nav class="doc-toc" aria-label="Contents"><ul>%s</ul></nav>' % "".join(
-            '<li><a href="#%s">%s</a></li>' % (ident, html.escape(text)) for ident, text in sections)
-    if toc and "</h1>" in body:
-        body = body.replace("</h1>", "</h1>\n" + toc, 1)
-    elif toc:
-        body = toc + "\n" + body
+    if len(sections) >= 2 and page not in LOOKUP_DOCUMENTS:
+        toc = ('<nav class="doc-toc" aria-labelledby="doc-toc-title"><p class="doc-toc-title" id="doc-toc-title">'
+               'On this page</p><ul>%s</ul></nav>\n' % "".join(
+                   '<li><a href="#%s">%s</a></li>' % (ident, html.escape(text)) for ident, text in sections))
     source = _github(config, "blob", "docs/" + DOCUMENTS[page])
-    foot = '<p class="doc-source small muted">This page is made from <a href="%s">docs/%s</a> in the repository.</p>' % (
-        source, DOCUMENTS[page])
-    return '<article class="doc prose">\n%s\n%s</article>' % (body, foot), title
+    foot = "" if page in LOOKUP_DOCUMENTS else (
+        '<p class="doc-source small muted">This page is made from <a href="%s">docs/%s</a> in the repository.</p>\n' % (
+            source, DOCUMENTS[page]))
+    return '<article class="doc prose">\n%s\n%s<div class="doc-body">\n%s\n%s</div>\n</article>' % (
+        head + end, toc, rest.strip(), foot), title
 
 
 def write_pages(root: Path, out: Path, config: dict) -> None:

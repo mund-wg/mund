@@ -1,11 +1,11 @@
 // The citation boxes (Home, Downloads, an entry): one for the project paper and
 // one for the version of the database, one below the other, each with the style
-// (Physical Review or BibTeX) above a text that cannot be edited, with a copy
-// button in its top right corner (as on code blocks on GitHub); long lines
-// wrap, and the box is as high as its text (no scroll bars).
+// (Physical Review or BibTeX) above a text that cannot be edited, with the copy
+// button of copy.js in its top right corner; long lines wrap, and the box is as
+// high as its text (no scroll bars).
 
-import { h, replace, card, segSwitch } from '../core/dom.js';
-import { icon } from './icons.js';
+import { h, card, segSwitch } from '../core/dom.js';
+import { copyButton, selectText } from './copy.js';
 import { paperCitations, dataCitations } from '../core/cite.js';
 import { pageUrl, explorerPermalink } from './route.js';
 
@@ -22,47 +22,15 @@ function citeBox({ title, formats }) {
   const text = h('pre', { class: 'cite-text', tabindex: 0, role: 'textbox', 'aria-readonly': 'true' });
   const styles = segSwitch(`Citation style: ${title}`, STYLES.map((s) => ({ value: s, text: s, title: STYLE_TITLES[s] })), style,
     (s) => { style = s; draw(); });
-  const copy = h('button', { class: 'icon-button cite-copy', type: 'button', title: COPY_TITLE, 'aria-label': COPY_TITLE }, icon('copy'));
-  let reset = null;
+  const copy = copyButton(text, COPY_TITLE);
 
   function draw() {
     text.textContent = formats[style];
     text.setAttribute('aria-label', `${title}, ${style}`);
   }
 
-  const selectText = () => getSelection().selectAllChildren(text);
-
-  // copied: a tick for a moment; not possible: the text stays selected, to be copied by hand
-  function done(ok) {
-    const label = ok ? 'Copied' : 'Selected: press Ctrl+C (⌘C on a Mac) to copy';
-    if (ok) replace(copy, icon('copied'));
-    copy.classList.toggle('copied', ok);
-    copy.title = label;
-    copy.setAttribute('aria-label', label);
-    clearTimeout(reset);
-    reset = setTimeout(() => {
-      replace(copy, icon('copy'));
-      copy.classList.remove('copied');
-      copy.title = COPY_TITLE;
-      copy.setAttribute('aria-label', COPY_TITLE);
-    }, 1600);
-  }
-
-  copy.addEventListener('click', () => {
-    const fallback = () => {
-      selectText();
-      let ok = false;
-      try { ok = document.execCommand('copy'); } catch { ok = false; }
-      done(ok);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text.textContent).then(() => done(true), fallback);
-    } else {
-      fallback();
-    }
-  });
   // a click in the text selects all of it
-  text.addEventListener('focus', selectText);
+  text.addEventListener('focus', () => selectText(text));
 
   draw();
   return card({ title: h('h3', null, title), controls: styles }, h('div', { class: 'card-body' }, h('div', { class: 'cite-wrap' }, text, copy)));

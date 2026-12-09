@@ -1,6 +1,7 @@
-// The icons of the site, 16 × 16 in the colour of the text: the copy button of
-// the citations, the colour switch of the header, the close button of the
-// entry details and the folders and files of the Downloads page.
+// The icons of the site, 16 × 16 in the colour of the text: the copy buttons of
+// the citations and code blocks, the buttons of the examples of the API page, the colour
+// switch of the header, the close button of the entry details and the folders and files of
+// the Downloads page.
 // The shapes are those of Octicons (https://primer.style/octicons),
 // Copyright (c) GitHub Inc., MIT License (https://github.com/primer/octicons/blob/main/LICENSE).
 
@@ -13,6 +14,10 @@ const PATHS = {
       + '0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z'],
   copied: ['M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 '
       + '1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'],
+  link: ['m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 '
+      + '1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 '
+      + '9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 '
+      + '3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z'],
   moon: ['M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 '
       + '0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z'],
   sun: ['M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 '

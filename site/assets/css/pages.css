@@ -203,12 +203,13 @@ tr.file .tree-line:is(.tee, .elbow)::after {    /* on to 3px before the file ico
 .form-grid label:not(.check), .form-grid legend { display: block; margin-bottom: 4px; padding: 0; }
 .form-grid label.check { margin-bottom: 6px; }
 
-/* citation boxes (Home, Downloads, an entry): one below the other; the style above a text that cannot be edited,
-   the copy button in its top right corner (as on code blocks on GitHub) */
+/* the copy button (pages/copy.js) in the top right corner of the citation or code block it copies, as on GitHub */
+.cite-wrap, .code-wrap { position: relative; }
+.copy-button { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-2); }
+.copy-button.copied { color: var(--good); border-color: var(--good); }
+
+/* citation boxes (Home, Downloads, an entry): one below the other; the style above a text that cannot be edited */
 .cite-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 4px 0 14px; }
-.cite-wrap { position: relative; }
-.cite-copy { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-2); }
-.cite-copy.copied { color: var(--good); border-color: var(--good); }
 .cite-text {
   margin: 0; padding: 8px 46px 8px 10px;    /* the text clear of the copy button */
   border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface-2);
@@ -245,18 +246,61 @@ tr.file .tree-line:is(.tee, .elbow)::after {    /* on to 3px before the file ico
 .team { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
 .team p { margin: 0; color: var(--ink-2); font-size: 0.92rem; }
 
-/* documents (made from docs/*.md); running text keeps a reading measure, tables and code the full width */
-.prose > p, .doc > :is(ul, ol, h1, h2, h3, h4), .doc-toc { max-width: 75ch; }
+/* the text below the converter keeps a reading measure */
+.prose:not(.doc) > p { max-width: 75ch; }
+
+/* documents (made from docs/*.md, tools/mundlib/site.py): every block of the text as wide as the text column;
+   the list "On this page" in a column at the right that stays below the header while the page scrolls,
+   on narrow windows in a box between the title and the text */
+.doc-body { min-width: 0; }
 .doc h1 { margin-top: 4px; }
 .doc h2 { margin-top: 1.6em; padding-top: 0.2em; }
 .doc h3 { margin-top: 1.3em; }
-.doc pre.code { max-height: none; margin: 0 0 1em; }
-.doc ol + pre.code { margin-left: 22px; }    /* a code block in the steps of a list */
+.doc pre.code, .doc .code-wrap { max-height: none; margin: 0 0 1em; }
+.doc .code-wrap > pre.code { margin: 0; padding-right: 46px; }    /* the end of the longest line clear of the copy button */
+.doc ol + :is(pre.code, .code-wrap) { margin-left: 22px; }    /* a code block in the steps of a list */
 .doc .table-wrap { margin: 0 0 1em; }
 .doc table.data { font-size: 0.9rem; }
 .doc table.data td code { white-space: nowrap; }
+@media (max-width: 640px) {    /* on a phone a table is as wide as the text: its headings wrap and a long address breaks */
+  .doc table.data thead th { white-space: normal; }
+  .doc table.data td code { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* the table of the addresses of the API page (pages/api.js marks it .addresses, the cells of the examples
+   .example): the address on one line, its description, and the example as two buttons side by side, one that
+   opens the file (.example-link) and one that copies its address */
+.doc table.addresses td.example { width: 1%; white-space: nowrap; }    /* as narrow as its two buttons: the room goes to the description */
+.doc table.addresses td.example .icon-button { position: static; width: 26px; height: 26px; vertical-align: middle; }
+.doc a.example-link { margin-right: 6px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-2); }
+.doc a.example-link:hover { color: var(--accent); }
+/* on a phone: each row stacked, the address on a line of its own, below it the description with the two buttons at its right; the column headings left out */
+@media (max-width: 640px) {
+  .doc table.addresses, .doc table.addresses tbody { display: block; }
+  .doc table.addresses thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .doc table.addresses tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .doc table.addresses tbody tr:last-child { border-bottom: 0; }
+  .doc table.addresses td { padding: 2px 8px; border-bottom: 0; }
+  .doc table.addresses td:first-child { grid-column: 1 / -1; }
+  .doc table.addresses td.example { width: auto; }
+}
 .doc :not(pre) > code { padding: 1px 4px; border-radius: 4px; background: var(--surface-2); }
 .doc-toc { margin: 0 0 1.2em; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: var(--radius); }
+.doc-toc-title { margin: 0 0 6px; color: var(--ink-2); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
 .doc-toc ul { margin: 0; padding-left: 0; list-style: none; columns: 2 220px; }
 .doc-toc li { margin: 0 0 4px; }
 .doc-source { margin-top: 2.4em; }
+@media (min-width: 901px) {
+  .doc:has(> .doc-toc) { display: grid; grid-template-columns: minmax(0, 1fr) 210px; column-gap: 40px; align-items: start; }
+  .doc > h1 { grid-column: 1; grid-row: 1; }
+  .doc > .doc-body { grid-column: 1; grid-row: 2; }
+  .doc > .doc-toc {
+    grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 90px;    /* as html scroll-padding-top in base.css */
+    max-height: calc(100vh - 110px); overflow-y: auto; margin-top: 8px;
+    padding: 0 0 0 14px; border: 0; border-left: 1px solid var(--border); border-radius: 0; background: none; font-size: 0.88rem;
+  }
+  .doc-toc ul { columns: auto; }
+  .doc-toc a { display: block; text-decoration: none; margin-left: -14px; padding: 2px 0 2px 12px; border-left: 2px solid transparent; }
+  .doc-toc a:hover { text-decoration: underline; }
+  .doc-toc a[aria-current="true"] { border-left-color: var(--accent); font-weight: 600; }
+}

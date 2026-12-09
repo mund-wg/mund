@@ -6,8 +6,12 @@
 // Pages that show data name the version in the address (?v=…): without it the
 // default version (the newest release) is shown and v is added (not on Home,
 // whose address stays as it is).  A version that does not exist is an error.  The
-// documents (docs/…, api/) are complete as built: they load no data code
-// (store.js, model.js), only the pages that show data do.
+// documents (docs/…, api/) are written when the site is built: they load
+// document.js, which adds the copy buttons of the code blocks and marks the
+// section being read in the list "On this page".  The API page also loads
+// api.js, which reads the list of the versions and writes the version the
+// address names into the addresses of the page, with the version choice
+// (versionselect.js) at the right of the title as on Downloads.
 //
 // Other addresses that show the same content: db/?z=14 leads to explorer/?z=14
 // (site/db/index.html).
@@ -15,7 +19,8 @@
 import { h, replace, headerShadow } from '../core/dom.js';
 import { icon } from './icons.js';
 import { loadConfig } from './site.js';
-import { query, urlWith, versionUrl, currentPage, pageUrl, pageLink } from './route.js';
+import { query, urlWith, currentPage, pageUrl, pageLink } from './route.js';
+import { versionSelect } from './versionselect.js';
 
 /**
  * The pages that show a version of the data, each drawn by its own module (only
@@ -54,48 +59,13 @@ function themeSwitch(button) {
   show();
 }
 
-/** The site name and the menu links to the pages that show data keep the version the address names. */
+/** The site name and the menu links to the pages that show data and to the API page keep the version the address names. */
 function keepVersion() {
   if (!query().get('v')) return;
-  const keys = new Map(['', 'explorer', 'downloads'].map((key) => [pageUrl(key), key]));
+  const keys = new Map(['', 'explorer', 'downloads', 'api'].map((key) => [pageUrl(key), key]));
   for (const link of document.querySelectorAll('.site-header .brand, .site-nav a')) {
     if (keys.has(link.href)) link.href = pageLink(keys.get(link.href));
   }
-}
-
-/** Keys that move through the list of a select without choosing. */
-const BROWSE_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown']);
-
-/**
- * The choice of the data version, in the card head of the page (after a
- * failure: above the message).  A choice opens the page in that version,
- * except while the reader moves through the list with the keys: then Enter or
- * leaving the list does.  `versionName`: that of model.js.
- */
-function versionSelect(versions, label, versionName) {
-  let browsing = false;
-  const open = (e) => {
-    browsing = false;
-    const chosen = e.target.value;
-    e.target.value = label || '';
-    if (chosen && chosen !== label) location.href = versionUrl(chosen);
-  };
-  return h('select', {
-    class: 'version-select', 'aria-label': 'Data version', title: 'Version of the data shown',
-    onkeydown: (e) => {
-      if (BROWSE_KEYS.has(e.key)) browsing = true;
-      else if (e.key === 'Enter') open(e);
-      else if (e.key === 'Escape') {
-        browsing = false;
-        e.target.value = label || '';
-      }
-    },
-    onmousedown: () => { browsing = false; },
-    onchange: (e) => { if (!browsing) open(e); },
-    onblur: (e) => { if (browsing) open(e); },
-  },
-  label ? null : h('option', { value: '', selected: true, disabled: true }, 'Unknown version'),
-  versions.versions.map((v) => h('option', { value: v.label, selected: v.label === label }, versionName(v, { newest: versions.default }))));
 }
 
 /** After the content is drawn: go to the section the address names (#news …). */
@@ -111,7 +81,11 @@ async function start() {
   headerShadow();
   keepVersion();
   const page = PAGES[key];
-  if (!page) return;    // a document
+  if (!page) {    // a document
+    import('./document.js').then((m) => m.startDocument());
+    if (key === 'api') import('./api.js').then((m) => m.startApi());
+    return;
+  }
 
   const data = Promise.all([import('./store.js'), import('./model.js')]);
   const loaded = await Promise.allSettled([loadConfig(), data.then(([store]) => store.loadVersions()), page.load(), data]);

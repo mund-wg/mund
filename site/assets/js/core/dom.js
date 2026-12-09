@@ -108,9 +108,13 @@ export function card({ title = null, controls = null, class: extra = null }, ...
   return h('section', { class: extra ? `card ${extra}` : 'card' }, title === null ? null : cardHead(title, controls), content);
 }
 
-/** The title of a page, with controls on the right (the version of the data …). */
+/**
+ * The title of a page, with controls on the right (the version of the data …).  `title`: the
+ * text of a new h1, or the h1 the page already has (a document page), which moves into the row.
+ */
 export function pageHeading(title, ...controls) {
-  return h('div', { class: 'heading-row' }, h('h1', null, title), h('span', { class: 'spacer' }), controls);
+  const heading = typeof title === 'string' ? h('h1', null, title) : title;
+  return h('div', { class: 'heading-row' }, heading, h('span', { class: 'spacer' }), controls);
 }
 
 /** The page header (the site, the data entry tool) casts a shadow once the page is scrolled (base.css). */

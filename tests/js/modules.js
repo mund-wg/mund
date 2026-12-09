@@ -8,7 +8,7 @@
 
 export const CORE = ['core/sha256', 'core/ids', 'core/jsonfmt', 'core/schema', 'core/database', 'core/cite',
   'core/convert', 'core/format', 'core/nuclides', 'core/vocabulary'];
-export const PAGES = ['pages/model', 'pages/selection', 'pages/route', 'pages/converter', 'pages/chart'];
+export const PAGES = ['pages/model', 'pages/selection', 'pages/route', 'pages/converter', 'pages/chart', 'pages/api'];
 export const ADMIN = ['backend', 'workspace', 'diff', 'document', 'release', 'i18n'];
 
 /**

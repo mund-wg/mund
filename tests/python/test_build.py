@@ -1,6 +1,7 @@
 import csv
 import io
 import hashlib
+import html
 import json
 import os
 import posixpath
@@ -14,7 +15,7 @@ from pathlib import Path
 from unittest import mock
 
 from helpers import FIXTURE, ROOT, commit_all, git, make_repository, needs_git
-from mundlib import CODES, api, build, cite, jsonfmt, releases, site
+from mundlib import CODES, api, build, cite, jsonfmt, markdown, releases, site
 from mundlib.database import Database
 
 RELEASE = {"version": "9.9.9", "commit": "abc", "date": "2026-11-16T00:00:00+09:00", "kind": "release"}
@@ -207,10 +208,49 @@ class BuildTests(unittest.TestCase):
                 self.assertTrue((self.site / target / "index.html").is_file(), "%s: %s" % (page, target))
             section = "docs" if page.startswith("docs") or page == "tools/converter" else page
             self.assertEqual([target for target, marked in links.items() if marked], [section or "."], page)
-            if 'class="doc-toc"' in text:
-                contents.append(page)
-                self.assertLess(text.index("</h1>"), text.index('class="doc-toc"'), "%s: the contents follow the title" % page)
-        self.assertTrue(contents, "longer documents have contents")
+            if page in site.DOCUMENTS:
+                source = (self.repo / "docs" / site.DOCUMENTS[page]).read_text(encoding="utf-8")
+                sections = [h for h in markdown.to_html(source)[2] if h[0] == 2]
+                lookup = page in site.LOOKUP_DOCUMENTS
+                self.assertEqual(text.count('class="doc-toc"'), 1 if len(sections) >= 2 and not lookup else 0,
+                                 "%s: one list of the sections" % page)
+                self.assertEqual(text.count('class="doc-source'), 0 if lookup else 1, "%s: the line naming the source" % page)
+                if sections[1:] and not lookup:
+                    contents.append(page)
+                    self.assertLess(text.index("</h1>"), text.index('class="doc-toc"'), "%s: the contents follow the title" % page)
+                    self.assertLess(text.index('class="doc-toc"'), text.index('class="doc-body"'), page)
+        self.assertEqual(contents, [page for page in site.DOCUMENTS if page not in site.LOOKUP_DOCUMENTS],
+                         "every document but the API page has two or more sections and their list")
+        api = (self.site / "api/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("doc-toc", api)
+        self.assertNotIn("doc-source", api)
+
+    def test_the_api_page_names_files_that_exist(self):
+        """The addresses of the API page (links and code) into api/ and data/ name files of the built site, and its
+        example addresses do so in every version of the build."""
+        text = (self.site / "api/index.html").read_text(encoding="utf-8")
+        article = re.search(r'<article class="doc.*?</article>', text, re.S).group(0)
+        address = re.compile(r"https://mund-wg\.github\.io/mund/((?:api|data)/[\w./-]+\.(?:json|csv))$")
+        hrefs = [html.unescape(href) for href in re.findall(r'href="([^"#]+)"', article)]
+        files = [m.group(1) for m in map(address.match, hrefs) if m]
+        codes = " ".join(html.unescape(code) for code in re.findall(r"<code[^>]*>(.*?)</code>", article, re.S))
+        files += re.findall(r"https://mund-wg\.github\.io/mund/((?:api|data)/latest/[\w./-]+\.(?:json|csv))", codes)
+        self.assertGreaterEqual(len(files), 11, files)    # the nine examples of the table and the addresses of the code
+        for rel in files:
+            self.assertTrue((self.site / rel).is_file(), rel)
+        self.assertNotIn("ribf.riken.jp", codes, "the code of the API page uses the address that answers")
+
+        # the examples: the links shown as 🔗 (api.js draws each as a button and adds a copy button)
+        examples = [address.match(html.unescape(href)).group(1)
+                    for href in re.findall(r'<a href="([^"]+)">🔗</a>', article)]
+        self.assertEqual(re.findall(r"<th>(.*?)</th>", article)[:3], ["Address", "Description", "Example"])
+        self.assertGreaterEqual(len(examples), 9, examples)
+        labels = [v["label"] for v in read_json(self.site / "api/versions.json")["versions"]]
+        self.assertIn("latest", labels)
+        for label in labels:
+            for rel in examples:
+                rel = re.sub(r"^(api|data)/latest/", r"\1/%s/" % label, rel)
+                self.assertTrue((self.site / rel).is_file(), "%s: %s" % (label, rel))
 
     def test_links_of_the_pages_to_sections_of_documents(self):
         links = [m for path in (ROOT / "site/assets/js").glob("**/*.js")

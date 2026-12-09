@@ -4,12 +4,13 @@
 //   <site>/explorer/?v=<version>&z=14&a=28&ds=EXP,CUR&q=lifetime&id=<datasetId>
 //   <site>/downloads/?v=<version>
 //   <site>/tools/converter/?v=<version>&z=14
-//   <site>/docs/…  <site>/api/   documents (made from docs/*.md when the site is built)
+//   <site>/docs/…                documents (made from docs/*.md when the site is built)
+//   <site>/api/?v=<version>      the document of the API, its addresses in that version
 //
 //   v                 data version (a label of api/versions.json); the pages
-//                     that show data add it to the address when it is missing,
-//                     so that the address always names the version shown, and
-//                     the links between the pages keep it
+//                     that show data and the API page add it to the address
+//                     when it is missing, so that the address always names the
+//                     version shown, and the links between the pages keep it
 //   z, a, ds, q, id   state of the explorer (element, mass number, dataset
 //                     codes, quantity of the chart, selected data entry)
 

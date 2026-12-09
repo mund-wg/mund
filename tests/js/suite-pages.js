@@ -1,6 +1,7 @@
 // Tests of the pure modules of the pages (site/assets/js/pages: model.js,
-// selection.js, route.js).  Registered next to suite.js by
-// run-node.mjs and by the browser test page; `modules` and `env` as there.
+// selection.js, route.js, api.js) and, in a browser, of the pages themselves.
+// Registered next to suite.js by run-node.mjs and by the browser test page;
+// `modules` and `env` as there.
 //
 // The published files of a version (manifest.json, master.json, LT.json,
 // csv/LT.csv) are those tools/mundlib/build.py writes for the test database
@@ -8,7 +9,7 @@
 // (tests/vectors/published.json, written by tests/make_vectors.py).
 
 export function register(h, modules, env) {
-  const { jsonfmt, cite, model, selection, route } = modules;
+  const { jsonfmt, cite, model, selection, route, api } = modules;
 
   const vector = async () => JSON.parse(await env.text('vectors', 'published.json'));
 
@@ -472,6 +473,130 @@ export function register(h, modules, env) {
       const cite = root.querySelector('#cite');
       t.equal(cite.querySelectorAll('.cite-wrap').length, 1);
       t.ok(!cite.querySelector('p').textContent.includes('both'));
+    });
+  });
+
+  if (typeof document !== 'undefined') h.test('copy button: copies the text shown, or selects it when the browser refuses', async (t) => {
+    await inFrame('', async (root, win, frame, importPage) => {
+      const { copyButton, COPIED, SELECTED } = await importPage('copy');
+      const text = win.document.createElement('pre');
+      text.textContent = 'curl -s https://example.org/a.json';
+      const button = copyButton(text, 'Copy the code');
+      root.append(text, button);
+      t.equal(button.title, 'Copy the code');
+      t.equal(button.getAttribute('aria-label'), 'Copy the code');
+      const settle = () => new Promise((resolve) => win.setTimeout(resolve, 0));
+      let written = null;
+      Object.defineProperty(win.navigator, 'clipboard', { configurable: true, value: { writeText: async (s) => { written = s; } } });
+      button.click();
+      await settle();
+      t.equal(written, text.textContent);
+      t.equal(button.title, COPIED);
+      t.ok(button.classList.contains('copied'));
+      Object.defineProperty(win.navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('refused')) } });
+      win.document.execCommand = () => false;
+      button.click();
+      await settle();
+      t.equal(button.title, SELECTED);
+      t.ok(!button.classList.contains('copied'));
+      t.equal(String(win.getSelection()), text.textContent);
+    });
+  });
+
+  if (typeof document !== 'undefined') h.test('documents: each code block gets a copy button; the list marks one section', async (t) => {
+    await inFrame('', async (root, win, frame, importPage) => {
+      root.innerHTML = '<article class="doc prose"><h1>T</h1><nav class="doc-toc"><ul><li><a href="#a">A</a></li>'
+        + '<li><a href="#b">B</a></li></ul></nav><div class="doc-body"><h2 id="a">A</h2><pre class="code"><code>x = 1</code></pre>'
+        + '<h2 id="b">B</h2><pre class="code"><code>y = 2</code></pre></div></article>';
+      const { startDocument } = await importPage('document');
+      startDocument();
+      const wraps = root.querySelectorAll('.code-wrap');
+      t.equal(wraps.length, 2);
+      for (const wrap of wraps) {
+        t.ok(wrap.querySelector('pre.code'));
+        t.equal(wrap.querySelector('button.copy-button').title, 'Copy the code');
+      }
+      // the whole page is in the window: its end is reached, so the last section is the one read
+      t.deepEqual([...root.querySelectorAll('.doc-toc a[aria-current="true"]')].map((a) => a.getAttribute('href')), ['#b']);
+    });
+  });
+
+  h.test('api: the version goes into the addresses of the API and of the download files only', (t) => {
+    const { withVersion } = api;
+    t.equal(withVersion('api/<version>/LT/<element>.json', 'v1'), 'api/v1/LT/<element>.json');
+    t.equal(withVersion('https://mund-wg.github.io/mund/api/latest/LT/Si.json', 'v2'), 'https://mund-wg.github.io/mund/api/v2/LT/Si.json');
+    t.equal(withVersion('data/<version>/LT.json and data/latest/csv/LT.csv', 'v1'), 'data/v1/LT.json and data/v1/csv/LT.csv');
+    for (const text of ['the folder <version> of the version', '`latest` is the development version', 'api/versions.json',
+      'f"{site}api/{version}/LT/index.json"', 'myapi/latest/x.json', 'api/latestx/a.json']) {
+      t.equal(withVersion(text, 'v1'), text, text);
+    }
+  });
+
+  /** The article of the API page as the build writes it (shortened), on a page whose address has the query `search`. */
+  const API_ARTICLE = '<article class="doc prose"><h1 id="api">API</h1><div class="doc-body">'
+    + '<p>The folder after <code>api/</code> names the version: <code>&lt;version&gt;</code>, <code>latest</code>.</p>'
+    + '<div class="table-wrap"><table class="data"><thead><tr><th>Address</th><th>Description</th><th>Example</th></tr></thead><tbody>'
+    + '<tr><td><code>api/&lt;version&gt;/info.json</code></td><td>a version</td>'
+    + '<td><a href="https://mund-wg.github.io/mund/api/latest/info.json">🔗</a></td></tr>'
+    + '<tr><td><code>api/versions.json</code></td><td>the versions</td>'
+    + '<td><a href="https://mund-wg.github.io/mund/api/versions.json">🔗</a></td></tr></tbody></table></div>'
+    + '<p>See <code>data/&lt;version&gt;/LT.json</code> and <a href="../downloads/">Downloads</a>.</p>'
+    + '<pre class="code"><code>base = "https://mund-wg.github.io/mund/api/latest/LT/"\nf"{site}api/{version}/LT/"</code></pre></div></article>';
+
+  async function openApi(search, check) {
+    await inFrame(search, async (root, win, frame, importPage) => {
+      root.innerHTML = API_ARTICLE;
+      win.fetch = async (url) => {
+        const ok = new URL(url).pathname.endsWith('/api/versions.json');
+        return { ok, status: ok ? 200 : 404, text: async () => JSON.stringify(VERSIONS) };
+      };
+      const { startApi } = await importPage('api');
+      await startApi();
+      await check(root, win);
+    });
+  }
+
+  if (typeof document !== 'undefined') h.test('api: the version of the address in every address; the examples as two buttons', async (t) => {
+    for (const [search, label] of [['v=latest', 'latest'], ['', 'v1']]) {
+      await openApi(search, (root, win) => {
+        t.equal(new URLSearchParams(win.location.search).get('v'), label, 'the address names the version');
+        const select = root.querySelector('.heading-row > h1#api ~ select.version-select');
+        t.ok(select, 'the version choice at the right of the title');
+        t.equal(select.value, label);
+        const codes = [...root.querySelectorAll('code')].map((c) => c.textContent);
+        t.ok(codes.includes(`api/${label}/info.json`), codes.join(' | '));
+        t.ok(codes.includes(`data/${label}/LT.json`));
+        t.ok(codes.includes('<version>') && codes.includes('latest') && codes.includes('api/versions.json'), 'lone words stay');
+        const block = root.querySelector('pre.code').textContent;
+        t.ok(block.includes(`mund/api/${label}/LT/"`) && block.includes('{site}api/{version}/LT/'), block);
+        const links = [...root.querySelectorAll('table a')];
+        t.deepEqual(links.map((a) => a.getAttribute('href')),
+          [`https://mund-wg.github.io/mund/api/${label}/info.json`, 'https://mund-wg.github.io/mund/api/versions.json']);
+        t.equal(root.querySelector('a[href="../downloads/"]').textContent, 'Downloads');
+        t.ok(root.querySelector('table').classList.contains('addresses'));
+        for (const a of links) {
+          t.ok(a.matches('.icon-button.example-link') && a.querySelector('svg'), 'the link is an icon');
+          t.equal(a.textContent, a.getAttribute('href'), 'its name, and the text to copy, is the address it opens');
+          t.equal(a.title, `Open ${a.getAttribute('href')}`);
+          const button = a.nextElementSibling;
+          t.ok(button && button.classList.contains('copy-button'));
+          t.equal(button.title, 'Copy the address of the example');
+          t.ok(a.closest('td').matches('.example:last-child'));
+        }
+        t.ok(!root.querySelector('.notice'));
+      });
+    }
+  });
+
+  if (typeof document !== 'undefined') h.test('api: an unknown version leaves the addresses as built, with a message', async (t) => {
+    await openApi('v=v7', (root, win) => {
+      t.equal(new URLSearchParams(win.location.search).get('v'), 'v7', 'the address stays');
+      t.equal(root.querySelector('.version-select').value, '');
+      const notice = root.querySelector('.doc-body > p.notice.bad:first-child');
+      t.ok(notice && notice.textContent === 'There is no data version “v7”. Choose one above.', notice && notice.textContent);
+      t.ok([...root.querySelectorAll('code')].some((c) => c.textContent === 'api/<version>/info.json'));
+      t.equal(root.querySelector('table a').getAttribute('href'), 'https://mund-wg.github.io/mund/api/latest/info.json');
+      t.equal(root.querySelectorAll('.copy-button').length, 2);
     });
   });
 

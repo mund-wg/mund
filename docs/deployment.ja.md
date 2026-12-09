@@ -75,3 +75,4 @@ main への push のたびに `https://mund-wg.github.io/mund/` が更新され�
   公開用ブランチの名前を変えるときは、`.github/workflows/site.yml` の `on.push.branches` にもその名前を指定します。
   `check` の成果物をアップロードするステップと `deploy` ジョブの `if` にある `refs/heads/main` も、どちらも `refs/heads/<公開用ブランチ名>` に合わせます。
 - 公開先のアドレスを変えたら、`site/config.json` の `siteUrl` と、`git grep -l ribf.riken.jp/muon` で出てくるファイル(スキーマの `$id`・`$ref`、`CITATION.cff`、文書、テスト)を直します。
+  `docs/api.md` のコード例は、サイトが実際に応答するアドレス(`https://mund-wg.github.io/mund/`)で書いてあります。`ribf.riken.jp/muon/` で API のファイルが返るようになったら、`git grep -l mund-wg.github.io/mund` で出てくる箇所も直します。
